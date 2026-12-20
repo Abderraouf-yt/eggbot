@@ -1,6 +1,6 @@
 # CREATION-PLAYBOOK — Forge mode, step by step
 
-The full operating procedure behind SKILL.md's Mode 1. Follow it in order; don't skip the audit or the collision check.
+The full operating procedure behind the FORGE mode (`references/MODES.md`). Follow it in order; don't skip the audit or the collision check.
 
 ## 0. Audit + collision check
 

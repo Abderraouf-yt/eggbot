@@ -8,7 +8,7 @@
 
 ## Project
 
-Eggbot — Minis meta-agent skill at `/var/minis/skills/eggbot/`. Forges new skills and specialist sub-agents, distils styles into spells, conducts verified parallel work.
+Eggbot — the ledgered verifier: Minis meta-agent skill at `/var/minis/skills/eggbot/`. The wedge is conduct — delegated work behind a verification gate, every claim receipted; forge, distill and audit are the other modes, in `references/MODES.md`.
 
 - Stack: Markdown skill + Python 3 (stdlib-only) scripts + YAML templates. No build step.
 - Run / verify: `python3 scripts/eggbot_validate.py eggbot` → PASS; `sh tests/smoke.sh` → exit 0.

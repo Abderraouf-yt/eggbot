@@ -1,4 +1,4 @@
 interface:
   display_name: "Eggbot"
-  short_description: "Forge skills and sub-agents, distill styles into spells, conduct delegated work"
-  default_prompt: "Use $eggbot to forge a skill or specialist sub-agent, distill a style into a spell, or conduct a plan with delegated specialists and a verification gate."
+  short_description: "The ledgered verifier — conducts delegated work, checks every claim, receipts it"
+  default_prompt: "Use $eggbot to conduct a plan through delegated specialists behind a verification gate — brief, verify, receipts."

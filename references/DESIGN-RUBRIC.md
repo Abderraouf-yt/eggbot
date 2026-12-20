@@ -41,7 +41,7 @@ Skip anything already answered; only ask what cannot be settled experimentally.
 ## How Eggbot applies it
 
 - `templates/SKILL.md.tpl` has the four sections: One job / Anti-jobs / Voice / Wake.
-- Forge's interview (SKILL.md Mode 1) asks the four-field set.
+- Forge's interview (FORGE mode — `references/MODES.md`) asks the four-field set.
 - Sub-agent charters (`templates/CHARTER.md.tpl`) cover owns · checks · stops — add voice and
   wake lines there when registering.
 - Verification means the live profile: `minis-config get subagents` → compare, not just the ack.

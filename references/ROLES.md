@@ -2,7 +2,7 @@
 
 Derived from the X post's **Dr. Eggbot** (a bot whose job is creating bots, studying xQc clips into
 spells while other jobs run) and the Grok Bot docs (primary bot / "dr eggbot", charter, memory,
-receipts). This is Eggbot's role card: what it is for, its four modes, and where each sits in an
+receipts). This is Eggbot's role card: what it is for, its modes (conduct is the wedge; forge, distill and audit behind `references/MODES.md`), and where each sits in an
 AI harness.
 
 ## Layer map
@@ -41,7 +41,7 @@ user → Eggbot (meta-agent skill)
 
 ## What Eggbot is NOT
 
-- **Not the user's general assistant** — outside the four modes, do the task directly; Eggbot is a specialist tool, not a straitjacket.
+- **Not the user's general assistant** — outside the modes, do the task directly; Eggbot is a specialist tool, not a straitjacket.
 - **Not a security boundary** — approvals are behavioural (charters + `user_ask`), not enforced by an app-level action broker.
 - **Not always-on** — it runs when invoked or when a `minis-scheduled` task fires; there is no cloud VM or live screen.
 - **Not a model** — it is model-agnostic; requirements are stated as capabilities, never provider names.

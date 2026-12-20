@@ -1,22 +1,27 @@
 # Eggbot by Findiacs
 
-**The meta-agent that forges skills and specialist sub-agents, distils styles into spells, and runs as a thin chief-of-staff over delegated work.**
+**The ledgered verifier — a meta-agent that conducts work through specialists, checks every claim, receipts it, and keeps the ledger that promotes skills by use.**
 
-Eggbot is an agent skill — Markdown plus stdlib-only Python — that builds other agent skills, then puts them to work behind a verification gate. Written for Minis (Android sandbox); the harness mapping for Claude Code / Codex / OpenCode / Zcode is in [`references/PORTABILITY.md`](references/PORTABILITY.md).
+Eggbot is an agent skill — Markdown plus stdlib-only Python — that puts delegated work behind a verification gate and records what was actually verified. Written for Minis (Android sandbox); the harness mapping for Claude Code / Codex / OpenCode / Zcode is in [`references/PORTABILITY.md`](references/PORTABILITY.md).
 
-## Modes
+## The wedge — conduct
+
+`eggbot conduct <goal>` → plan → brief → dispatch specialists → verification gate → receipts.
+
+## Other modes
+
+The other three modes live in [`references/MODES.md`](references/MODES.md):
 
 | Call | What it does |
 |---|---|
 | `eggbot forge <idea>` | interview → design → scaffold → validate a new skill or specialist sub-agent |
 | `eggbot distill <sample>` | clip / transcript / examples → a reusable spell |
-| `eggbot conduct <goal>` | chief-of-staff: plan → delegate → verify → report |
 | `eggbot audit` | read-only environment report |
 
 ## What's inside
 
-- `SKILL.md` — the operating manual, the entry point
-- `references/` — depth: creation playbook, design rubric, orchestration, spells, portability, bridges…
+- `SKILL.md` — the operating manual: the wedge (conduct) first, pointers to the rest
+- `references/` — depth: `MODES.md` (forge · distill · audit), creation playbook, design rubric, orchestration, spells, portability, bridges…
 - `scripts/` — stdlib-only helpers: `eggbot_scaffold.py`, `eggbot_validate.py`, `eggbot_forge.py`, `eggbot_spells.py`, `eggbot_clip.py`, `eggbot_specialist.py`, `eggbot_watch.py`, `eggbot_inbox.py`, `eggbot_transcribe.py`, `eggbot_audit.py`
 - `templates/` — SKILL.md, charter, receipts, routine, brief, register…
 - `tests/smoke.sh` — hermetic smoke suite

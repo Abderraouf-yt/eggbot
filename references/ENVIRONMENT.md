@@ -16,10 +16,10 @@ Read-only by construction: it only lists directories, reads SKILL.md files, and 
 
 | Probe | Where | Snapshot |
 |---|---|---|
-| Skills | `/var/minis/skills/*/SKILL.md` | 96 skills at last audit (count drifts — audit reports live count; incl. eggbot, xqc-slop-prompting; 3 moved to quarantine 2026-12-18: findiacs-design, incident-design, skillui) |
+| Skills | `/var/minis/skills/*/SKILL.md` | 110 skills at last audit (count drifts — audit reports live count; incl. eggbot, xqc-slop-prompting; 3 moved to quarantine 2026-12-18: findiacs-design, incident-design, skillui) |
 | Coding-agent mirror | `/root/.agents/skills/` | partial mirror, synced by `shared/tools/sync-skills.sh`; eggbot mirrored 2026-12-18 (+ `~/.claude/skills/eggbot`, `~/.zcode/skills/eggbot` symlinks) |
 | Scratch | `/var/minis/workspace/` | scratch only — evicted between sessions (currently `eggbot-clip/`) |
-| Shared durable | `/var/minis/shared/` | dirs: brand, projects, sites, tools, spells, agents, dox, gmail-audit, herenow-export, private, ai-vault-git, ai-vault-repo, canvas-fonts, office-schemas, agents-sdk-sample, skills-quarantine, watches, skillui-test |
+| Shared durable | `/var/minis/shared/` | dirs: agents, ai-vault-git, ai-vault-repo, brand, dox, gmail-audit, herenow-export, knowledge, perplexity-web-mcp-main, private, projects, research, sites, skills-quarantine, spells, tools, watches (+ main.tar.gz). Cleanup 2026-12-20 removed canvas-fonts (exact dup of the canvas-design skill copy), office-schemas (exact dup of docx/pptx/xlsx `scripts/office/`), agents-sdk-sample; `skillui-test/` skeleton stays — 2 esbuild binaries PRoot cannot delete |
 | Memory | `/var/minis/memory/` | GLOBAL.md, SOUL.md, daily logs, archive/, GITHUB_ACCOUNTS.md |
 | Mounts | `/var/minis/mounts/` | Business-ideas&systems-cluttered, Obsidian_vault, OpenMinis-workspace |
 | MCP | `minis-mcp-cli list` | got-mcp, google-workspace, cloudflare, cloudflare-docs, stitch, context7, github (fixed 2026-12-18: v2.4.1 binary at `shared/tools/github-mcp/`, 47 tools) |

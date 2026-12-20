@@ -40,6 +40,18 @@ sh tests/smoke.sh                           # SMOKE PASS
 
 Every artifact it forges states four fields, in order — **One job · Anti-jobs · Voice · Wake** — after Dr. Eggbot's `design-grok-bot` rubric (see [`references/DESIGN-RUBRIC.md`](references/DESIGN-RUBRIC.md)). No padding: no leftover tools, no "I can also help with…".
 
+## Evidence
+
+One blind paired eval (2026-12-20): 3 real delegated reports — a gap-closure verification, an AI Vault content diff, a business-mount inventory — delivered without the gate (relay) vs with it (receipts). A fresh Verifier sub-agent scored the six documents blind on five binary criteria: claim–check pairing, evidence quoted, unverified flagged, skipped-with-reason, verdict first.
+
+| Pair | before | after |
+|---|---:|---:|
+| gap verification | 0/5 | 5/5 |
+| AI Vault diff | 0/5 | 5/5 |
+| mount inventory | 0/5 | 5/5 |
+
+**Totals: 0/15 → 15/15.** One scorer, one run — a smoke gate, not a benchmark.
+
 ## License
 
 MIT

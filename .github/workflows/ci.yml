@@ -20,19 +20,21 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Ensure ripgrep
-        run: command -v rg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ripgrep)
+      - name: Check ripgrep (preinstalled on ubuntu-latest)
+        run: rg --version | head -1
 
       - name: Install PyYAML (agents/openai.yaml validation)
         run: python3 -m pip install --quiet pyyaml
 
-      - name: Stage a Minis-style skills root (the scripts default to /var/minis/skills)
+      - name: Stage a Minis-style skills root (no root — EGGBOT_MINIS_ROOT)
         run: |
-          sudo mkdir -p /var/minis/skills
-          sudo ln -sfn "$GITHUB_WORKSPACE" /var/minis/skills/eggbot
+          MINIS_ROOT="$RUNNER_TEMP/minis"
+          mkdir -p "$MINIS_ROOT/skills"
+          ln -sfn "$GITHUB_WORKSPACE" "$MINIS_ROOT/skills/eggbot"
+          echo "EGGBOT_MINIS_ROOT=$MINIS_ROOT" >> "$GITHUB_ENV"
 
       - name: Validate eggbot
-        run: python3 scripts/eggbot_validate.py eggbot
+        run: python3 scripts/eggbot_validate.py "$GITHUB_WORKSPACE"
 
       - name: Smoke suite
         run: sh tests/smoke.sh

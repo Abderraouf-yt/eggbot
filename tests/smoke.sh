@@ -16,7 +16,7 @@ EOF
 echo "[ok] syntax"
 
 # 2. eggbot validates themselves
-python3 "$SKILL_DIR/scripts/eggbot_validate.py" eggbot >/dev/null || fail "eggbot validator"
+python3 "$SKILL_DIR/scripts/eggbot_validate.py" "$SKILL_DIR" >/dev/null || fail "eggbot validator"
 echo "[ok] eggbot validator"
 
 # 3. scaffold with spell copy + workspace + interface metadata

@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-MINIS = Path("/var/minis")
+MINIS = Path(os.environ.get("EGGBOT_MINIS_ROOT") or "/var/minis")
 SKILLS = MINIS / "skills"
 SHARED = MINIS / "shared"
 WORKSPACE = MINIS / "workspace"

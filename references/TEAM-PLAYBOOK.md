@@ -77,5 +77,5 @@ playbook "From Zero to a Running Company: The Grok Bot Agent Team Playbook".
 - https://docs.grok.com/grok-bot/bots
 - https://docs.grok.com/grok-bot/computer-and-apps
 - https://docs.grok.com/grok-bot/routine-triggers
-- Playbook mirror: https://teapawt.org/N01ennn/article/2091534159088959967
-- X post: https://www.teapaw.org/0xkryzer/status/2133005170183217245 (2026-12-16)
+- "From Zero to a Running Company: The Grok Bot Agent Team Playbook" — @N01ennn (X long-form, 2026) — link dropped 2026-12-23: its mirror domain is flagged by security scanners
+- X post by @0xkryzer (2026-12-16) — link dropped for the same reason

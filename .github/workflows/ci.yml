@@ -20,9 +20,6 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Check ripgrep (preinstalled on ubuntu-latest)
-        run: rg --version | head -1
-
       - name: Install PyYAML (agents/openai.yaml validation)
         run: python3 -m pip install --quiet pyyaml
 

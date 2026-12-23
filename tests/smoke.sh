@@ -16,7 +16,7 @@ EOF
 echo "[ok] syntax"
 
 # 2. eggbot validates themselves
-python3 "$SKILL_DIR/scripts/eggbot_validate.py" eggbot >/dev/null || fail "eggbot validator"
+python3 "$SKILL_DIR/scripts/eggbot_validate.py" "$SKILL_DIR" >/dev/null || fail "eggbot validator"
 echo "[ok] eggbot validator"
 
 # 3. scaffold with spell copy + workspace + interface metadata
@@ -57,8 +57,8 @@ echo "[ok] validator negative case"
 # 6. clip ingest parses VTT + decodes entities + dedupes
 printf 'WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nhello &amp; welcome\n\n00:00:01.000 --> 00:00:02.000\nhello &amp; welcome\n' > "$TMP/x.vtt"
 python3 "$SKILL_DIR/scripts/eggbot_clip.py" "$TMP/x.vtt" --out "$TMP/clip" --name smoke >/dev/null
-rg -q 'hello & welcome' "$TMP/clip/smoke.md" || fail "clip parse/unescape"
-[ "$(rg -o 'hello & welcome' "$TMP/clip/smoke.md" | wc -l | tr -d ' ')" = "1" ] || fail "clip dedupe"
+grep -q 'hello & welcome' "$TMP/clip/smoke.md" || fail "clip parse/unescape"
+[ "$(grep -o 'hello & welcome' "$TMP/clip/smoke.md" | wc -l | tr -d ' ')" = "1" ] || fail "clip dedupe"
 echo "[ok] clip vtt parse"
 
 # 7. spellbook ledger: add → use ×2 → stats flags candidate → promote
@@ -67,7 +67,7 @@ printf '# Spell: smoke-spell\n\n**Cast when:** testing.\n' > "$TMP/spells/smoke-
 python3 "$SKILL_DIR/scripts/eggbot_spells.py" --root "$TMP/spells" add smoke-spell --cast-when "testing" >/dev/null
 python3 "$SKILL_DIR/scripts/eggbot_spells.py" --root "$TMP/spells" use smoke-spell --note first >/dev/null
 python3 "$SKILL_DIR/scripts/eggbot_spells.py" --root "$TMP/spells" use smoke-spell --note second >/dev/null
-python3 "$SKILL_DIR/scripts/eggbot_spells.py" --root "$TMP/spells" stats | rg -q 'candidate: smoke-spell' || fail "spell stats candidate"
+python3 "$SKILL_DIR/scripts/eggbot_spells.py" --root "$TMP/spells" stats | grep -q 'candidate: smoke-spell' || fail "spell stats candidate"
 [ -f "$TMP/spells/INDEX.md" ] || fail "INDEX.md not rendered"
 [ -f "$TMP/spells/USAGE.md" ] || fail "USAGE.md not written"
 echo "[ok] spellbook ledger"

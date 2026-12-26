@@ -2,7 +2,7 @@
 
 **The ledgered verifier — a meta-agent that conducts work through specialists, checks every claim, receipts it, and keeps the ledger that promotes skills by use.**
 
-Eggbot is an agent skill — Markdown plus stdlib-only Python — that puts delegated work behind a verification gate and records what was actually verified. Written for Minis (Android sandbox); the harness mapping for Claude Code / Codex / OpenCode / Zcode is in [`references/PORTABILITY.md`](references/PORTABILITY.md).
+Eggbot is an agent skill — Markdown plus stdlib-only Python — that puts delegated work behind a verification gate and records what was actually verified. Written for Minis (Android sandbox); the harness mapping for Claude Code / Codex / OpenCode / Zcode is in [`references/PORTABILITY.md`](references/PORTABILITY.md). A nod to Dr. Eggbot (Lauren Tan / @poteto), the bot that designs bots — this is an independent implementation.
 
 ## The wedge — conduct
 

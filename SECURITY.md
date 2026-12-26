@@ -25,6 +25,8 @@ Eggbot is a skill: Markdown instructions, templates and stdlib-only Python scrip
 | `scripts/eggbot_clip.py` | video platforms via `yt-dlp` | public captions / audio | none |
 | `scripts/eggbot_audit.py` | none — local CLIs only | nothing leaves the machine | none |
 
+Network is **opt-in**: `eggbot_watch.py`, `eggbot_inbox.py` and `eggbot_transcribe.py` refuse to send until `EGGBOT_ALLOW_NETWORK=1` is set (exit code 4, before any request).
+
 It never reads `~/.ssh` or browser stores, never dumps the environment, never pipes remote text to a shell, never runs `eval`. The declared tool scope is the `allowed-tools` line in `SKILL.md`.
 
 ## Untrusted input

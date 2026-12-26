@@ -27,6 +27,12 @@ def die(msg, code=1):
     print(msg, file=sys.stderr)
     sys.exit(code)
 
+def net_gate(host):
+    """Network is opt-in: EGGBOT_ALLOW_NETWORK=1 must be set explicitly."""
+    if os.environ.get("EGGBOT_ALLOW_NETWORK") == "1":
+        return
+    die(f"network is off — set EGGBOT_ALLOW_NETWORK=1 to let this script contact {host}", 4)
+
 
 def gh_get(url, token):
     req = urllib.request.Request(url, headers={
@@ -47,6 +53,7 @@ def main():
     p.add_argument("--token-env", default="GITHUB_TOKEN_FINDIACS")
     p.add_argument("--include-prs", action="store_true", help="also report pull requests")
     a = ap.parse_args()
+    net_gate("api.github.com")
 
     token = os.environ.get(a.token_env) or os.environ.get("GITHUB_TOKEN")
     if not token:

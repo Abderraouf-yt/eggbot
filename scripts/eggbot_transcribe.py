@@ -8,7 +8,7 @@ Usage:
   eggbot_transcribe.py <audio-or-video-file> [--out DIR] [--name SLUG] [--model @cf/openai/whisper]
   eggbot_transcribe.py --url <url> [--out DIR] [--name SLUG]     # yt-dlp bestaudio first
 
-Env: CLOUDFLARE_API_TOKEN (required) · CLOUDFLARE_ACCOUNT_ID (default: the Findiacs account).
+Env: EGGBOT_ALLOW_NETWORK=1 (required) · CLOUDFLARE_API_TOKEN (required) · CLOUDFLARE_ACCOUNT_ID (default: the Findiacs account).
 Output: <out>/<slug>.md — default out /var/minis/workspace/eggbot-clip
 """
 import argparse
@@ -31,6 +31,12 @@ MEDIA_EXT = {".mp4", ".mov", ".mkv", ".webm", ".mp3", ".m4a", ".wav", ".ogg", ".
 def die(msg, code=1):
     print(msg, file=sys.stderr)
     sys.exit(code)
+
+def net_gate(host):
+    """Network is opt-in: EGGBOT_ALLOW_NETWORK=1 must be set explicitly."""
+    if os.environ.get("EGGBOT_ALLOW_NETWORK") == "1":
+        return
+    die(f"network is off — set EGGBOT_ALLOW_NETWORK=1 to let this script contact {host}", 4)
 
 
 def slugify(s):
@@ -63,6 +69,7 @@ def main():
     ap.add_argument("--name", default="")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     a = ap.parse_args()
+    net_gate("api.cloudflare.com")
 
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
     if not token:

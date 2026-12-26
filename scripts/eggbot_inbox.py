@@ -27,6 +27,12 @@ def die(msg, code=1):
     print(msg, file=sys.stderr)
     sys.exit(code)
 
+def net_gate(host):
+    """Network is opt-in: EGGBOT_ALLOW_NETWORK=1 must be set explicitly."""
+    if os.environ.get("EGGBOT_ALLOW_NETWORK") == "1":
+        return
+    die(f"network is off — set EGGBOT_ALLOW_NETWORK=1 to let this script contact {host}", 4)
+
 
 def get_json(url, key, timeout=30):
     req = urllib.request.Request(url, headers={
@@ -46,6 +52,7 @@ def main():
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--ping", action="store_true")
     a = ap.parse_args()
+    net_gate(a.url)
 
     key = ""
     if a.key_file:

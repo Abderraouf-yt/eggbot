@@ -89,9 +89,9 @@ def main():
         state = {"repo": a.repo, "seen": allnums[-500:], "updated": date.today().isoformat()}
 
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = state_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2) + "\n")
-    os.replace(tmp, state_path)
+    # In-place write: os.replace() would delete the old file, which Minis's protected-folder
+    # trash confirmation blocks. A corrupt state only re-prints items; it never loses them.
+    state_path.write_text(json.dumps(state, indent=2) + "\n")
 
     if first:
         print(f"baseline recorded: {len(state['seen'])} item(s) on {a.repo}")

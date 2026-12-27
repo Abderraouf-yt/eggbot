@@ -112,4 +112,19 @@ python3 "$SKILL_DIR/scripts/eggbot_inbox.py" --help >/dev/null || fail "inbox he
 python3 "$SKILL_DIR/scripts/eggbot_transcribe.py" --help >/dev/null || fail "transcribe help"
 echo "[ok] inbox + transcribe helpers"
 
+# 12. network gate: refused without the opt-in; with it, reaches the fetch (no crash)
+set +e
+EGGBOT_ALLOW_NETWORK= python3 "$SKILL_DIR/scripts/eggbot_inbox.py" --url http://127.0.0.1:9 --state "$TMP/inbox.json" >/dev/null 2>&1
+rc=$?
+set -e
+[ "$rc" = 4 ] || fail "inbox gate exit was $rc (want 4)"
+
+set +e
+out=$(EGGBOT_ALLOW_NETWORK=1 python3 "$SKILL_DIR/scripts/eggbot_inbox.py" --url http://127.0.0.1:9 --state "$TMP/inbox.json" 2>&1)
+rc=$?
+set -e
+[ "$rc" = 3 ] || fail "inbox with env exit was $rc (want 3): $out"
+echo "$out" | grep -q 'fetch failed' || fail "inbox with env did not reach the fetch"
+echo "[ok] network gate"
+
 echo "SMOKE PASS"

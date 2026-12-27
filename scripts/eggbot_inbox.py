@@ -16,6 +16,7 @@ Exit codes: 0 ok · 2 usage/key missing · 3 fetch failed.
 """
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -104,9 +105,9 @@ def main():
         state = {"seen": keys[-500:], "updated": date.today().isoformat()}
 
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = state_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2) + "\n")
-    tmp.replace(state_path)
+    # In-place write: os.replace() would delete the old file, which Minis's protected-folder
+    # trash confirmation blocks. A corrupt state only re-prints items; it never loses them.
+    state_path.write_text(json.dumps(state, indent=2) + "\n")
 
 
 if __name__ == "__main__":
